@@ -37,13 +37,20 @@ btns.forEach((btn) => {
   }
 
   if (btn.className === "dot") {
-    btn.addEventListener("mouseenter", (e) => {
+    function updateCursor(e) {
       if (!e.target.disabled) {
         e.target.style.cursor = "pointer";
         e.target.style.backgroundColor = "#777";
       } else {
         e.target.style.cursor = "not-allowed";
       }
+    }
+
+    btn.addEventListener("mouseenter", (e) => {
+      updateCursor(e);
+    });
+    btn.addEventListener("mousemove", (e) => {
+      updateCursor(e);
     });
     btn.addEventListener("mouseleave", (e) => e.target.style.backgroundColor = "#555");
 
